@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git, GitHub & GitHub Pages | My Blog</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fc;
+    color: #263247;
+    line-height: 1.7;
+}
+
+header {
+    background: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #00000010;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #6558d3;
+}
+
+nav a {
+    text-decoration: none;
+    color: #344054;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #6558d3;
+}
+
+.hero {
+    padding: 100px 10%;
+    text-align: center;
+    background: linear-gradient(135deg, #e9e7ff, #f5f2ff, #e4efff);
+}
+
+.tag {
+    background: white;
+    color: #6558d3;
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 25px 0 15px;
+    color: #202b46;
+}
+
+.hero h1 span {
+    color: #6558d3;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #667085;
+}
+
+.hero button {
+    margin-top: 30px;
+    background: #6558d3;
+    color: white;
+    border: none;
+    padding: 13px 27px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+    color: #202b46;
+}
+
+.subtitle {
+    color: #777f90;
+    margin-bottom: 30px;
+}
+
+.blog-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 25px #00000008;
+    border: 1px solid #ececf5;
+}
+
+.blog-card h2 {
+    color: #6558d3;
+    margin-bottom: 12px;
+}
+
+.blog-card h3 {
+    margin: 20px 0 10px;
+    color: #28344c;
+}
+
+.blog-card p {
+    color: #667085;
+    margin-bottom: 12px;
+}
+
+.blog-card ul, .blog-card ol {
+    padding-left: 25px;
+    color: #667085;
+    margin-bottom: 15px;
+}
+
+.blog-card li {
+    margin-bottom: 7px;
+}
+
+.highlight {
+    background: #f0efff;
+    border-left: 4px solid #6558d3;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+}
+
+code {
+    background: #eeeaff;
+    color: #6558d3;
+    padding: 3px 7px;
+    border-radius: 4px;
+}
+
+pre {
+    background: #202638;
+    color: #e6e8f0;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 15px 0;
+    line-height: 2;
+}
+
+pre code {
+    background: none;
+    color: #e6e8f0;
+    padding: 0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.info-box {
+    background: white;
+    border: 1px solid #ececf5;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.info-box h3 {
+    color: #6558d3;
+    margin-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #e4e5ec;
+    padding: 13px;
+    text-align: left;
+}
+
+th {
+    background: #6558d3;
+    color: white;
+}
+
+td {
+    color: #667085;
+    background: white;
+}
+
+footer {
+    background: #202638;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer p {
+    color: #c6c9d3;
+    font-size: 14px;
+}
+
+footer a {
+    color: #b9b0ff;
+    text-decoration: none;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">MyBlog.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#git">Git</a>
+        <a href="#github">GitHub</a>
+        <a href="#pages">GitHub Pages</a>
+        <a href="#conclusion">Conclusion</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <span class="tag">BCA 6th Semester | Technology Blog</span>
+
+    <h1>Understanding <span>Git, GitHub</span><br>
+    & GitHub Pages</h1>
+
+    <p>
+        A beginner-friendly guide to version control, code
+        collaboration, and hosting websites online using
+        Git, GitHub and GitHub Pages.
+    </p>
+
+    <button onclick="document.getElementById('about').scrollIntoView()">
+        Explore Blog →
+    </button>
+</section>
+
+<!-- About -->
+<section class="container" id="about">
+    <h2 class="section-title">About This Blog</h2>
+    <p class="subtitle">Notes, knowledge and lessons from my learning journey.</p>
+
+    <div class="blog-card">
+        <h2>Introduction</h2>
+
+        <p>
+            In today's digital world, software development requires
+            tools that help developers manage their code, work together
+            and share their projects online.
+        </p>
+
+        <p>
+            Git, GitHub and GitHub Pages are three important tools
+            used by developers. They make software development easier
+            and help beginners publish their websites.
+        </p>
+
+        <div class="highlight">
+            <b>In this blog:</b> We will learn what Git is, how GitHub
+            works, what GitHub Pages does and how to publish a website
+            step by step.
+        </div>
+    </div>
+</section>
+
+<!-- Git -->
+<section class="container" id="git">
+    <h2 class="section-title">01. What is Git?</h2>
+    <p class="subtitle">The foundation of version control.</p>
+
+    <div class="blog-card">
+        <h2>Understanding Git</h2>
+
+        <p>
+            Git is a free and open-source distributed version control
+            system. It is used to track changes made to files and
+            source code during software development.
+        </p>
+
+        <p>
+            It allows developers to save different versions of their
+            projects and return to previous versions whenever needed.
+        </p>
+
+        <h3>Features of Git</h3>
+        <ul>
+            <li>Tracks changes in source code.</li>
+            <li>Allows developers to create different branches.</li>
+            <li>Helps recover previous versions of a project.</li>
+            <li>Works offline on a local computer.</li>
+            <li>Supports teamwork and collaboration.</li>
+        </ul>
+
+        <h3>Important Git Commands</h3>
+
+        <pre><code>git --version
+git init
+git status
+git add .
+git commit -m "First commit"
+git log
+git branch
+git checkout -b new-branch</code></pre>
+
+        <h3>Explanation of Commands</h3>
+
+        <ul>
+            <li><b>git init:</b> Initializes a new Git repository.</li>
+            <li><b>git status:</b> Shows the current status of files.</li>
+            <li><b>git add .:</b> Stages all changes.</li>
+            <li><b>git commit:</b> Saves changes in the repository.</li>
+            <li><b>git log:</b> Displays commit history.</li>
+            <li><b>git branch:</b> Shows available branches.</li>
+        </ul>
+
+        <div class="highlight">
+            <b>Example:</b> Suppose you create a website today and
+            modify it tomorrow. Git helps you track what you changed
+            and return to an earlier version if necessary.
+        </div>
+    </div>
+</section>
+
+<!-- GitHub -->
+<section class="container" id="github">
+    <h2 class="section-title">02. What is GitHub?</h2>
+    <p class="subtitle">A platform for sharing and collaborating on code.</p>
+
+    <div class="blog-card">
+        <h2>Understanding GitHub</h2>
+
+        <p>
+            GitHub is an online platform that uses Git to host and
+            manage software projects. Developers can upload their
+            repositories, share code and collaborate with other
+            developers around the world.
+        </p>
+
+        <h3>Features of GitHub</h3>
+
+        <ul>
+            <li><b>Repositories:</b> Store and manage project files.</li>
+            <li><b>Issues:</b> Report bugs and discuss improvements.</li>
+            <li><b>Pull Requests:</b> Propose and review code changes.</li>
+            <li><b>Branches:</b> Work on different versions of a project.</li>
+            <li><b>Collaboration:</b> Work with other developers.</li>
+        </ul>
+
+        <h3>How to Upload a Project to GitHub</h3>
+
+        <ol>
+            <li>Create an account on GitHub.</li>
+            <li>Click on the New Repository option.</li>
+            <li>Enter your repository name.</li>
+            <li>Choose Public or Private.</li>
+            <li>Click Create Repository.</li>
+            <li>Connect your local project using Git.</li>
+        </ol>
+
+        <pre><code>git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin YOUR_REPOSITORY_URL
+git push -u origin main</code></pre>
+
+        <p>
+            After these commands, your project files will be uploaded
+            to your GitHub repository.
+        </p>
+
+        <div class="highlight">
+            <b>Remember:</b> Git is the version control tool, while
+            GitHub is the online platform where Git repositories
+            can be hosted and shared.
+        </div>
+    </div>
+</section>
+
+<!-- GitHub Pages -->
+<section class="container" id="pages">
+    <h2 class="section-title">03. What is GitHub Pages?</h2>
+    <p class="subtitle">Publish your website for free.</p>
+
+    <div class="blog-card">
+        <h2>Understanding GitHub Pages</h2>
+
+        <p>
+            GitHub Pages is a free hosting service provided by GitHub.
+            It allows users to publish static websites directly from
+            a GitHub repository.
+        </p>
+
+        <p>
+            Using GitHub Pages, students and developers can publish
+            personal portfolios, project websites, documentation
+            and blogs without purchasing hosting.
+        </p>
+
+        <h3>Features of GitHub Pages</h3>
+
+        <ul>
+            <li>Free static website hosting.</li>
+            <li>Easy integration with GitHub repositories.</li>
+            <li>Supports HTML, CSS and JavaScript.</li>
+            <li>Provides a public website URL.</li>
+            <li>Supports custom domains.</li>
+        </ul>
+
+        <h3>Steps to Publish a Website</h3>
+
+        <ol>
+            <li>Login to your GitHub account.</li>
+            <li>Create a new repository.</li>
+            <li>Upload your website files.</li>
+            <li>Make sure your main page is named index.html.</li>
+            <li>Open your repository Settings.</li>
+            <li>Click Pages from the left sidebar.</li>
+            <li>Under Build and Deployment, select Deploy from a branch.</li>
+            <li>Select the main branch and the root folder.</li>
+            <li>Click Save.</li>
+            <li>Wait for deployment and open your website link.</li>
+        </ol>
+
+        <div class="highlight">
+            <b>Example:</b>
+            https://username.github.io/repository-name/
+        </div>
+
+        <p>
+            After successful deployment, your website becomes
+            accessible to other people through the generated URL.
+        </p>
+    </div>
+</section>
+
+<!-- Comparison -->
+<section class="container">
+    <h2 class="section-title">04. Difference Between Git, GitHub and GitHub Pages</h2>
+    <p class="subtitle">Understanding their different purposes.</p>
+
+    <div class="blog-card">
+        <table>
+            <tr>
+                <th>Git</th>
+                <th>GitHub</th>
+                <th>GitHub Pages</th>
+            </tr>
+            <tr>
+                <td>Version control system.</td>
+                <td>Online code hosting platform.</td>
+                <td>Website hosting service.</td>
+            </tr>
+            <tr>
+                <td>Tracks code changes.</td>
+                <td>Stores repositories online.</td>
+                <td>Publishes static websites.</td>
+            </tr>
+            <tr>
+                <td>Works locally.</td>
+                <td>Works online.</td>
+                <td>Makes websites accessible online.</td>
+            </tr>
+            <tr>
+                <td>Manages versions.</td>
+                <td>Supports collaboration.</td>
+                <td>Hosts HTML, CSS and JavaScript.</td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="container">
+    <h2 class="section-title">05. Benefits of Using These Tools</h2>
+
+    <div class="info-grid">
+        <div class="info-box">
+            <h3>Git</h3>
+            <p>Helps developers track changes and manage different versions of their projects.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>GitHub</h3>
+            <p>Makes sharing code and working with other developers easier.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>GitHub Pages</h3>
+            <p>Allows students to publish websites online without paying for hosting.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Conclusion -->
+<section class="container" id="conclusion">
+    <h2 class="section-title">06. Conclusion</h2>
+
+    <div class="blog-card">
+        <h2>Final Thoughts</h2>
+
+        <p>
+            Git, GitHub and GitHub Pages are essential tools for
+            students and developers who want to improve their
+            programming and web development skills.
+        </p>
+
+        <p>
+            Git helps manage source code, GitHub provides an online
+            platform for collaboration, and GitHub Pages helps
+            publish websites on the internet.
+        </p>
+
+        <p>
+            Learning these tools is a valuable step toward becoming
+            a better developer. Every student should practice using
+            them by creating and publishing small projects.
+        </p>
+
+        <div class="highlight">
+            <b>Thank you for reading!</b><br>
+            Keep learning, keep coding and keep creating. 🚀
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <h2>MyBlog.</h2>
+    <p>Learning Today, Building Tomorrow.</p>
+    <p>Topic: Git, GitHub and GitHub Pages</p>
+    <p>Author: Srijana | BCA 6th Semester</p>
+    <br>
+    <p>© 2026 MyBlog. All Rights Reserved.</p>
+    <p><a href="#home">Back to Top ↑</a></p>
+</footer>
+
+</body>
+</html>
